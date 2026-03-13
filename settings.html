@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryplet - Settings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; min-height: 100dvh; }
+        .setting-item { -webkit-tap-highlight-color: transparent; }
+    </style>
+</head>
+<body class="bg-slate-50 p-4 sm:p-8 md:p-12 flex justify-center">
+
+    <div class="w-full max-w-2xl space-y-4 sm:space-y-6">
+        
+        <div class="bg-white rounded-[2rem] shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden">
+            
+            <div class="p-6 sm:p-8 bg-slate-50/50 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-center sm:text-left border-b border-slate-100">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-blue-100 rounded-2xl sm:rounded-3xl flex items-center justify-center text-blue-600 shadow-inner">
+                    <i data-lucide="user" class="w-8 h-8 sm:w-10 sm:h-10"></i>
+                </div>
+                <div class="space-y-1">
+                    <h3 id="display-name" class="font-bold text-xl sm:text-2xl text-slate-900 tracking-tight">Wallet Name</h3>
+                    <div class="flex items-center justify-center sm:justify-start gap-2 text-slate-400">
+                        <p class="text-xs font-mono font-bold">0x71C7...976F</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-2 sm:p-4 divide-y divide-slate-50">
+                
+                <div class="setting-item p-4 sm:p-5 flex items-center justify-between hover:bg-slate-50 rounded-2xl cursor-pointer transition-all group">
+                    <div class="flex items-center gap-4">
+                        <div class="p-2 sm:p-3 bg-blue-50 text-blue-500 rounded-xl group-hover:bg-blue-100">
+                            <i data-lucide="shield-check" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        </div>
+                        <p class="font-bold text-slate-800 text-sm sm:text-base">Security PIN</p>
+                    </div>
+                    <i data-lucide="chevron-right" class="text-slate-300 w-5 h-5"></i>
+                </div>
+
+                <a href="support.html" class="setting-item p-4 sm:p-5 flex items-center justify-between hover:bg-slate-50 rounded-2xl cursor-pointer transition-all group">
+                    <div class="flex items-center gap-4">
+                        <div class="p-2 sm:p-3 bg-indigo-50 text-indigo-500 rounded-xl group-hover:bg-indigo-100">
+                            <i data-lucide="help-circle" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        </div>
+                        <p class="font-bold text-slate-800 text-sm sm:text-base">Help & Support</p>
+                    </div>
+                    <i data-lucide="chevron-right" class="text-slate-300 w-5 h-5"></i>
+                </a>
+
+                <a href="index.html" class="setting-item p-4 sm:p-5 flex items-center justify-between hover:bg-slate-50 rounded-2xl cursor-pointer transition-all group">
+                    <div class="flex items-center gap-4">
+                        <div class="p-2 sm:p-3 bg-slate-100 text-slate-500 rounded-xl group-hover:bg-slate-200">
+                            <i data-lucide="log-out" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        </div>
+                        <p class="font-bold text-slate-800 text-sm sm:text-base">Logout / Exit</p>
+                    </div>
+                    <i data-lucide="chevron-right" class="text-slate-300 w-5 h-5"></i>
+                </a>
+
+                <div onclick="eraseAll()" class="setting-item p-4 sm:p-5 flex items-center justify-between hover:bg-red-50 rounded-2xl cursor-pointer transition-all group">
+                    <div class="flex items-center gap-4">
+                        <div class="p-2 sm:p-3 bg-red-50 text-red-500 rounded-xl group-hover:bg-red-100">
+                            <i data-lucide="trash-2" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-red-600 text-sm sm:text-base">Erase Data & Reset</p>
+                        </div>
+                    </div>
+                    <i data-lucide="alert-triangle" class="text-red-200 w-5 h-5"></i>
+                </div>
+
+            </div>
+        </div>
+
+        <a href="dashboard.html" class="block w-full text-center bg-white border border-slate-200 py-4 rounded-2xl font-bold text-slate-600 hover:bg-slate-50 shadow-sm">
+            Back to Wallet
+        </a>
+    </div>
+
+    <script>
+        document.getElementById('display-name').innerText = localStorage.getItem('walletName') || 'My Wallet';
+        function eraseAll() {
+            if(confirm("DANGER: This will delete your wallet from this device forever. Are you sure?")) {
+                localStorage.clear();
+                window.location.href = 'index.html';
+            }
+        }
+        lucide.createIcons();
+    </script>
+</body>
+</html>

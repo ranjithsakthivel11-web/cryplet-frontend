@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryplet - Set PIN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            min-height: 100dvh; /* Mobile-friendly viewport height */
+        }
+        .pin-dot { 
+            width: 12px; 
+            height: 12px; 
+            border-radius: 50%; 
+            background-color: #e2e8f0; 
+            transition: all 0.2s ease-out; 
+        }
+        .pin-dot.filled { 
+            background-color: #2563eb; 
+            transform: scale(1.3); 
+        }
+        /* Tap feedback for mobile */
+        button { -webkit-tap-highlight-color: transparent; }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        .shake { animation: shake 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-slate-50 flex items-center justify-center p-4 sm:p-6">
+
+    <div id="pin-card" class="bg-white rounded-[2.5rem] p-6 sm:p-10 shadow-2xl shadow-slate-200/60 border border-slate-100 w-full max-w-[400px] text-center">
+        
+        <div class="mb-6">
+            <div class="bg-blue-100 p-3 rounded-full w-fit mx-auto mb-4">
+                <i data-lucide="lock" class="text-blue-600 w-8 h-8"></i>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Set your PIN</h2>
+            <p class="text-sm sm:text-base text-slate-500 mt-2">Secure your app with a 6-digit code.</p>
+        </div>
+
+        <div class="flex justify-center gap-3 sm:gap-4 mb-10" id="pin-display">
+            <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+            <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-[320px] mx-auto">
+            <button onclick="addPin('1')" class="h-14 sm:h-16 bg-slate-50 rounded-2xl text-xl font-bold active:bg-slate-200 active:scale-95 transition-all">1</button>
+            <button onclick="addPin('2')" class="h-14 sm:h-16 bg-slate-50 rounded-2xl text-xl font-bold active:bg-slate-200 active:scale-95 transition-all">2</button>
+            <button onclick="addPin('3')" class="h-14 sm:h-16 bg-slate-50 rounded-2xl text-xl font-bold active:bg-slate-200 active:scale-95 transition-all">3</button>
+            <button onclick="addPin('4')" class="h-14 sm:h-16 bg-slate-50 rounded-2xl text-xl font-bold active:bg-slate-200 active:scale-95 transition-all">4</button>
+            <button onclick="addPin('5')" class="h-14 sm:h-16 bg-slate-50 rounded-2xl text-xl font-bold active:bg-slate-200 active:scale-95 transition-all">5</button>
+            <button onclick="addPin('6')" class="h-14 sm:h-16 bg-slate-50 rounded-2xl text-xl font-bold active:bg-slate-200 active:scale-95 transition-all">6</button>
+            <button onclick="addPin('7')" class="h-14 sm:h-16 bg-slate-50 rounded-2xl text-xl font-bold active:bg-slate-200 active:scale-95 transition-all">7</button>
+            <button onclick="addPin('8')" class="h-14 sm:h-16 bg-slate-50 rounded-2xl text-xl font-bold active:bg-slate-200 active:scale-95 transition-all">8</button>
+            <button onclick="addPin('9')" class="h-14 sm:h-16 bg-slate-50 rounded-2xl text-xl font-bold active:bg-slate-200 active:scale-95 transition-all">9</button>
+            
+            <button onclick="clearPin()" class="h-14 sm:h-16 text-red-500 font-bold active:scale-90 transition-all flex items-center justify-center">
+                <i data-lucide="delete" class="w-6 h-6"></i> ⌫
+            </button>
+            <button onclick="addPin('0')" class="h-14 sm:h-16 bg-slate-50 rounded-2xl text-xl font-bold active:bg-slate-200 active:scale-95 transition-all">0</button>
+            <button onclick="finish()" class="h-14 sm:h-16 text-green-600 font-bold active:scale-90 transition-all flex items-center justify-center">
+                <i data-lucide="check" class="w-7 h-7"></i> ✓
+            </button>
+        </div>
+        
+        <p class="mt-8 text-xs font-medium text-slate-400 uppercase tracking-widest">Device security enabled</p>
+    </div>
+
+    <script>
+    let pin = "";
+
+    function addPin(val) {
+    if (pin.length < 6) {
+        pin += val;
+        updateDots();
+    }
+    }
+
+    function clearPin() {
+    pin = pin.slice(0, -1);
+    updateDots();
+    }
+
+    function updateDots() {
+    const dots = document.querySelectorAll(".pin-dot");
+    dots.forEach((dot, i) => {
+        if (i < pin.length) {
+        dot.classList.add("filled");
+        } else {
+        dot.classList.remove("filled");
+        }
+    });
+    }
+
+    async function finish() {
+    const card = document.getElementById("pin-card");
+
+    if (pin.length !== 6) {
+        card.classList.add("shake");
+        setTimeout(() => card.classList.remove("shake"), 300);
+        return;
+    }
+
+    // ✅ userId was saved during register
+    const userId = localStorage.getItem("userId");
+    if (!userId) {
+        alert("User session missing. Please start again.");
+        window.location.href = "index.html";
+        return;
+    }
+
+    const res = await fetch("http://localhost:5000/api/auth/set-pin", {
+        method: "POST",
+        headers: {
+        "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+        userId,
+        pin
+        })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        alert(data.message || "Failed to set PIN");
+        return;
+    }
+
+    // ✅ NOW auth starts here
+    // AFTER PIN SUCCESS
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("user", JSON.stringify(data.user));
+
+    // go to backup page FIRST
+    window.location.href = "backup-phrase.html";
+    }
+    </script>
+</body>
+</html>

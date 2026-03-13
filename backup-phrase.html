@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryplet - Backup Phrase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            min-height: 100dvh;
+        }
+        /* Custom scrollbar for the grid if needed on tiny screens */
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-50 flex items-center justify-center p-4 sm:p-8">
+
+    <div class="w-full max-w-2xl bg-white rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 shadow-2xl shadow-slate-200/50 border-t-[10px] border-amber-400">
+        
+        <div class="flex items-center gap-3 text-amber-600 mb-4">
+            <i data-lucide="alert-triangle" class="w-6 h-6 sm:w-8 sm:h-8"></i>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Secret Recovery Phrase</h2>
+        </div>
+        
+        <p class="text-sm sm:text-base text-slate-600 mb-6 sm:mb-8 leading-relaxed">
+            Write these 12 words down in order. <strong class="text-slate-900">Never share them.</strong> Anyone with these words can access your wallet.
+        </p>
+        
+        <div class="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-3 mb-8" id="phrase-grid">
+            </div>
+
+        <div class="bg-blue-50 p-4 sm:p-5 rounded-2xl flex gap-4 mb-8 items-start border border-blue-100 text-blue-800">
+            <i data-lucide="info" class="shrink-0 mt-0.5 w-5 h-5"></i>
+            <p class="text-xs sm:text-sm leading-relaxed">
+                <span class="font-bold">Pro Tip:</span> Store this on paper in a safe place. Digital copies (screenshots/notes) are vulnerable to hackers.
+            </p>
+        </div>
+
+        <button
+        type="button"
+        onclick="savePhrase()"
+        class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 active:scale-95 transition-all"
+        >
+        I've written it down
+        </button>
+    </div>
+
+<script>
+const token = localStorage.getItem("token");
+
+if (!token) {
+  alert("Session expired. Please login again.");
+  window.location.href = "login.html";
+}
+
+async function savePhrase() {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    alert("Session expired. Please login again.");
+    window.location.href = "login.html";
+    return;
+  }
+
+  // demo phrase (replace later with real generator)
+  const phrase = [
+    "sunny","river","mountain","cloud",
+    "forest","bridge","ocean","valley",
+    "stone","winter","garden","path"
+  ];
+
+  const res = await fetch("http://localhost:5000/api/wallet", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      phrase,
+      address: "0x71C7656EC7ab88b098defB751B7401B5f6d8976F"
+    })
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    alert(data.message || "Failed to create wallet");
+    return;
+  }
+
+  console.log("Wallet created:", data);
+
+  // ➜ next step
+  window.location.href = "dashboard.html";
+}
+</script>
+</body>
+</html>

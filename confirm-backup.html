@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryplet - Confirm Backup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            min-height: 100dvh;
+        }
+        /* Custom touch handling for mobile buttons */
+        button { -webkit-tap-highlight-color: transparent; }
+    </style>
+</head>
+<body class="bg-slate-50 flex items-center justify-center p-4 sm:p-8">
+
+    <div class="w-full max-w-2xl bg-white rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 shadow-2xl shadow-slate-200/50 border border-slate-100">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2 tracking-tight">Confirm your phrase</h2>
+        <p class="text-sm sm:text-base text-slate-500 mb-8 sm:mb-10">Select the correct words from your phrase to confirm your backup.</p>
+        
+        <div class="space-y-4 sm:space-y-6 mb-8 sm:mb-10" id="confirmation-steps">
+            </div>
+
+        <button onclick="verifyAndProceed()" class="w-full bg-blue-600 text-white py-4 sm:py-5 rounded-2xl font-bold text-base sm:text-lg shadow-lg shadow-blue-100 hover:bg-blue-700 active:scale-[0.98] transition-all">
+            Verify & Secure Wallet
+        </button>
+    </div>
+
+    <script>
+        const phrase = ["sunny", "river", "mountain", "cloud", "forest", "bridge", "ocean", "valley", "stone", "winter", "garden", "path"];
+        const missingIndices = [2, 6, 11]; // mountain, ocean, path
+        
+        function initSteps() {
+            const container = document.getElementById('confirmation-steps');
+            container.innerHTML = missingIndices.map(idx => {
+                // Generate unique options for each word to avoid identical buttons
+                const decoys = ["forest", "bridge", "river", "cloud", "garden"].filter(w => w !== phrase[idx]);
+                const options = [phrase[idx], decoys[0], decoys[1]].sort();
+                
+                return `
+                    <div class="p-4 sm:p-6 border border-slate-100 bg-slate-50 rounded-2xl">
+                        <p class="text-[10px] sm:text-xs font-black text-slate-400 mb-3 sm:mb-4 uppercase tracking-widest">Word #${idx + 1}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
+                            ${options.map(opt => `
+                                <button onclick="selectWord(this, ${idx})" class="word-opt py-3 px-4 bg-white border-2 border-slate-200 rounded-xl hover:border-blue-500 font-bold text-sm transition-all shadow-sm">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        let selections = {};
+        function selectWord(btn, index) {
+            const row = btn.parentElement;
+            row.querySelectorAll('button').forEach(b => b.classList.remove('border-blue-500', 'bg-blue-50', 'text-blue-600'));
+            btn.classList.add('border-blue-500', 'bg-blue-50', 'text-blue-600');
+            selections[index] = btn.innerText.trim();
+        }
+
+        function verifyAndProceed() {
+            // Check if all selections are made
+            if (Object.keys(selections).length < missingIndices.length) {
+                alert("Please complete all selections.");
+                return;
+            }
+
+            const isCorrect = missingIndices.every(idx => selections[idx] === phrase[idx]);
+            if (isCorrect) {
+                window.location.href = 'security-setup.html';
+            } else {
+                alert("Incorrect words selected. Please check your written phrase.");
+            }
+        }
+
+        initSteps();
+        lucide.createIcons();
+    </script>
+</body>
+</html>

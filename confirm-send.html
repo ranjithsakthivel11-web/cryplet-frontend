@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryplet - Confirm Transaction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); }
+    </style>
+</head>
+<body class="text-slate-900 py-12 px-6">
+
+    <section class="max-w-xl mx-auto">
+        <div class="bg-white rounded-3xl p-10 card-shadow border-t-8 border-blue-600">
+            <div class="text-center mb-10">
+                <p class="text-slate-400 text-sm font-bold uppercase tracking-widest mb-2">You are sending</p>
+                <h2 class="text-5xl font-black text-slate-900">$<span id="display-amount">0.00</span></h2>
+            </div>
+            
+            <div class="space-y-4 mb-10">
+                <div class="flex justify-between p-4 bg-slate-50 rounded-2xl">
+                    <span class="text-slate-500 font-bold text-sm">To</span>
+                    <span class="text-sm font-mono font-bold truncate max-w-[200px]">0x71C...976F</span>
+                </div>
+                <div class="flex justify-between p-4 bg-slate-50 rounded-2xl">
+                    <span class="text-slate-500 font-bold text-sm">Asset</span>
+                    <span class="text-sm font-bold">Ethereum (ETH)</span>
+                </div>
+            </div>
+
+            <div class="bg-red-50 p-5 rounded-2xl flex gap-4 mb-10 border border-red-100">
+                <i data-lucide="alert-triangle" class="text-red-600 w-6 h-6 shrink-0"></i>
+                <div>
+                    <p class="text-sm font-black text-red-900 uppercase tracking-tight">Check twice, send once</p>
+                    <p class="text-xs text-red-700 font-medium leading-relaxed mt-1">Transactions on the blockchain are irreversible. If this address is wrong, your funds cannot be recovered.</p>
+                </div>
+            </div>
+
+            <button onclick="processTransaction()" id="confirm-btn" class="w-full bg-blue-600 text-white py-5 rounded-2xl font-bold text-lg shadow-xl hover:bg-blue-700 transition-all">
+                Confirm & Send
+            </button>
+            
+            <a href="send.html" class="block text-center mt-6 text-slate-400 font-bold hover:text-slate-600">Cancel</a>
+        </div>
+    </section>
+
+    <script>
+    // Show amount from send.html
+    document.getElementById("display-amount").textContent =
+        localStorage.getItem("lastSendAmount") || "0.00";
+
+    async function processTransaction() {
+        const token = localStorage.getItem("token");
+        const amount = Number(localStorage.getItem("lastSendAmount"));
+
+        if (!token) {
+        alert("Session expired. Please login again.");
+        window.location.href = "login.html";
+        return;
+        }
+
+        if (!amount || amount <= 0) {
+        alert("Invalid amount");
+        return;
+        }
+
+        const res = await fetch("http://localhost:5000/api/tx/send", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+            to: "0xReceiverAddress",
+            amount: amount,
+            asset: "USD"
+        })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+        alert(data.message || "Transaction failed");
+        return;
+        }
+
+        // ✅ SUCCESS
+        window.location.href = "success-send.html";
+    }
+
+    lucide.createIcons();
+    </script>
+</body>
+</html>

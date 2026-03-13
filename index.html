@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryplet - Your Simple Crypto Gateway</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        
+        /* This creates the "stop" space so the navbar doesn't cover the title */
+        section { 
+            scroll-margin-top: 100px; 
+        }
+    </style>
+</head>
+<body class="text-slate-900 bg-slate-50">
+
+    <nav class="fixed top-0 w-full z-50 border-b border-slate-200 glass">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="bg-blue-600 p-1.5 rounded-lg"><i data-lucide="wallet" class="text-white w-5 h-5"></i></div>
+                <span class="text-xl font-bold tracking-tight">Cryplet</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-semibold text-slate-600">
+                <a href="#features" class="nav-link hover:text-blue-600 transition-colors">Features</a>
+                <a href="#pricing" class="nav-link hover:text-blue-600 transition-colors">Pricing</a>
+                <a href="#about" class="nav-link hover:text-blue-600 transition-colors">About Us</a>
+            </div>
+            <a href="login.html" class="bg-blue-600 text-white px-5 py-2 rounded-lg font-bold text-sm hover:bg-blue-700 transition-all">Launch App</a>
+        </div>
+    </nav>
+
+    <main class="pt-40 pb-20 px-6">
+        <div class="max-w-4xl mx-auto text-center space-y-8">
+            <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Secure & Non-Custodial
+            </div>
+            <h1 class="text-5xl md:text-7xl font-black text-slate-900 leading-tight tracking-tighter">
+                Your simple gate to the <span class="text-blue-600">crypto world.</span>
+            </h1>
+            <p class="text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed">
+                Cryplet makes managing your digital assets as easy as checking your email. Secure, private, and designed for humans.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                <a href="onboarding.html" class="bg-blue-600 text-white px-10 py-4 rounded-xl font-bold shadow-xl shadow-blue-200 hover:bg-blue-700 transition-all text-lg">Create New Wallet</a>
+                <a href="login.html" class="bg-white text-slate-700 border border-slate-200 px-10 py-4 rounded-xl font-bold shadow-md hover:bg-slate-50 transition-all text-lg">Access Existing</a>
+            </div>
+        </div>
+    </main>
+
+    <section id="features" class="py-24 bg-white px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Why choose Cryplet?</h2>
+                <p class="text-slate-500">Everything you need to navigate the blockchain with confidence.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="space-y-4">
+                    <div class="bg-blue-100 w-12 h-12 rounded-2xl flex items-center justify-center text-blue-600"><i data-lucide="shield-check"></i></div>
+                    <h3 class="text-xl font-bold">Unmatched Security</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Your keys never leave your device. We use industry-standard AES-256 encryption to keep your assets safe.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-emerald-100 w-12 h-12 rounded-2xl flex items-center justify-center text-emerald-600"><i data-lucide="zap"></i></div>
+                    <h3 class="text-xl font-bold">Lightning Fast</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Send and receive assets globally in seconds. Real-time network fee estimation ensures you never overpay.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-purple-100 w-12 h-12 rounded-2xl flex items-center justify-center text-purple-600"><i data-lucide="layout"></i></div>
+                    <h3 class="text-xl font-bold">Human Interface</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">No confusing jargon. Just a clean, intuitive interface that makes crypto feel natural and easy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-24 bg-slate-50 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Simple, transparent pricing</h2>
+                <p class="text-slate-500">Start for free and upgrade as you grow.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white p-10 rounded-[2.5rem] border border-slate-200 shadow-xl flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <h3 class="text-xl font-bold">Basic</h3>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-black">$0</span>
+                            <span class="text-slate-400 font-semibold">/forever</span>
+                        </div>
+                        <p class="text-sm text-slate-500 leading-relaxed">Perfect for beginners exploring the world of DeFi.</p>
+                        <ul class="space-y-4 pt-4">
+                            <li class="flex items-center gap-3 text-sm font-medium"><i data-lucide="check" class="text-emerald-500 w-5 h-5"></i> Multi-asset support</li>
+                            <li class="flex items-center gap-3 text-sm font-medium"><i data-lucide="check" class="text-emerald-500 w-5 h-5"></i> 1 Active Wallet</li>
+                            <li class="flex items-center gap-3 text-sm font-medium"><i data-lucide="check" class="text-emerald-500 w-5 h-5"></i> Standard Support</li>
+                        </ul>
+                    </div>
+                    <button class="mt-8 w-full border-2 border-slate-100 py-3 rounded-xl font-bold hover:bg-slate-50 transition-all">Get Started</button>
+                </div>
+                <div class="bg-blue-600 p-10 rounded-[2.5rem] text-white shadow-2xl shadow-blue-200 relative flex flex-col justify-between">
+                    <div class="absolute top-6 right-6 bg-white/20 px-3 py-1 rounded-full text-[10px] font-bold uppercase">Popular</div>
+                    <div class="space-y-6">
+                        <h3 class="text-xl font-bold">Pro Account</h3>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-black">$5</span>
+                            <span class="text-blue-200 font-semibold">/month</span>
+                        </div>
+                        <p class="text-sm text-blue-100 leading-relaxed">Advanced tools for serious crypto enthusiasts.</p>
+                        <ul class="space-y-4 pt-4">
+                            <li class="flex items-center gap-3 text-sm font-medium"><i data-lucide="check" class="text-white w-5 h-5"></i> Unlimited Wallets</li>
+                            <li class="flex items-center gap-3 text-sm font-medium"><i data-lucide="check" class="text-white w-5 h-5"></i> Priority support</li>
+                            <li class="flex items-center gap-3 text-sm font-medium"><i data-lucide="check" class="text-white w-5 h-5"></i> Advanced Analytics</li>
+                        </ul>
+                    </div>
+                    <button class="mt-8 w-full bg-white text-blue-600 py-3 rounded-xl font-bold shadow-lg hover:bg-blue-50 transition-all">Go Pro Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-white px-6">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-16">
+            <div class="flex-1 space-y-6">
+                <h2 class="text-3xl font-bold">Built for humans, <br><span class="text-blue-600">powered by privacy.</span></h2>
+                <p class="text-slate-500 leading-relaxed">
+                    Cryplet was founded in 2025 by a team of security experts. Our mission is to democratize access to digital finance while ensuring user privacy is never compromised.
+                </p>
+                <div class="flex gap-8 pt-4">
+                    <div>
+                        <p class="text-2xl font-black text-slate-900">50K+</p>
+                        <p class="text-xs font-bold text-slate-400 uppercase">Users</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-black text-slate-900">100M+</p>
+                        <p class="text-xs font-bold text-slate-400 uppercase">Volume</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 w-full bg-slate-50 p-8 rounded-[3rem] border border-slate-100">
+                <i data-lucide="heart" class="text-red-500 w-12 h-12 mb-6"></i>
+                <p class="text-lg font-medium italic text-slate-700">"We don't want to know your name. We just want to give you the keys to your financial future."</p>
+                <p class="mt-6 font-bold text-slate-900">— The Cryplet Team</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-slate-50 border-t border-slate-200 text-center">
+        <div class="flex justify-center gap-6 mb-6 text-slate-400">
+            <i data-lucide="twitter" class="w-5 h-5 hover:text-blue-400 cursor-pointer"></i>
+            <i data-lucide="github" class="w-5 h-5 hover:text-slate-900 cursor-pointer"></i>
+            <i data-lucide="linkedin" class="w-5 h-5 hover:text-blue-700 cursor-pointer"></i>
+        </div>
+        <p class="text-slate-400 text-xs font-bold uppercase tracking-widest">
+            &copy; 2026 Cryplet Security Inc. • Non-Custodial • Built for Humans
+        </p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // REFINED SMOOTH SCROLLING
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Prevent the instant jump
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    // Get the position of the section minus the navbar height
+                    const offset = 80; 
+                    const bodyRect = document.body.getBoundingClientRect().top;
+                    const elementRect = targetSection.getBoundingClientRect().top;
+                    const elementPosition = elementRect - bodyRect;
+                    const offsetPosition = elementPosition - offset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

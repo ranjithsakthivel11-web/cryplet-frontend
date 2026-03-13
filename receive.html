@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryplet - Receive Assets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            min-height: 100dvh; /* Dynamic viewport height for mobile */
+        }
+        /* Mobile tap optimization */
+        button { -webkit-tap-highlight-color: transparent; }
+    </style>
+</head>
+<body class="bg-slate-50 flex items-center justify-center p-4 sm:p-8">
+
+    <div class="w-full max-w-xl bg-white rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 shadow-2xl shadow-slate-200/50 border border-slate-100 text-center">
+        
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6 sm:mb-8 tracking-tight">Receive Assets</h2>
+        
+        <p class="text-slate-400 text-[10px] sm:text-xs font-black uppercase mb-6 sm:mb-8 tracking-[0.2em]">Your Ethereum Address</p>
+        
+        <div class="bg-slate-50 p-6 sm:p-10 rounded-[2rem] inline-block mb-8 sm:mb-10 border border-slate-100 shadow-inner w-full sm:w-auto">
+            <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm inline-block mb-6">
+                <i data-lucide="qr-code" class="w-32 h-32 sm:w-48 sm:h-48 mx-auto text-slate-800"></i>
+            </div>
+            
+            <div class="relative group">
+                <p id="wallet-address" class="text-[10px] sm:text-xs font-mono font-bold text-slate-500 break-all leading-relaxed max-w-[240px] sm:max-w-xs mx-auto">
+                    0x71C7656EC7ab88b098defB751B7401B5f6d8976F
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8 sm:mb-10">
+            <button onclick="copyAddress()" class="flex-1 border-2 border-slate-100 py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-slate-50 hover:border-blue-100 hover:text-blue-600 transition-all active:scale-[0.98]">
+                <i data-lucide="copy" class="w-4 h-4"></i> Copy Address
+            </button>
+            <button class="flex-1 border-2 border-slate-100 py-4 rounded-2xl font-bold hover:bg-slate-50 hover:border-blue-100 hover:text-blue-600 transition-all active:scale-[0.98]">
+                Share QR
+            </button>
+        </div>
+
+        <div class="space-y-6">
+            <div class="bg-blue-50/50 p-4 rounded-2xl border border-blue-50 text-left flex gap-3">
+                <i data-lucide="info" class="text-blue-500 w-5 h-5 shrink-0 mt-0.5"></i>
+                <p class="text-[11px] sm:text-xs text-blue-700 leading-relaxed">
+                    Only send <span class="font-bold">Ethereum (ETH)</span> or ERC-20 tokens to this address. Sending other assets may result in permanent loss.
+                </p>
+            </div>
+
+            <a href="dashboard.html" class="inline-block text-slate-400 font-bold text-sm hover:text-blue-600 transition-colors uppercase tracking-widest">
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function copyAddress() {
+            const address = document.getElementById('wallet-address').innerText;
+            navigator.clipboard.writeText(address).then(() => {
+                const btn = event.currentTarget;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> Copied!`;
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    lucide.createIcons();
+                }, 2000);
+            });
+        }
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>

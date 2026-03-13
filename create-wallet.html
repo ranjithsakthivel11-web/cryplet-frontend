@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryplet - Create Wallet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            min-height: 100dvh; /* Dynamic viewport height for mobile */
+        }
+        /* Remove tap highlight on mobile */
+        button { -webkit-tap-highlight-color: transparent; }
+    </style>
+</head>
+<body class="bg-slate-50 flex items-center justify-center p-4 sm:p-6">
+
+    <div class="bg-white rounded-[2rem] sm:rounded-[2.5rem] p-8 sm:p-10 shadow-2xl shadow-slate-200/60 border border-slate-100 w-full max-w-[450px]">
+        
+        <div class="mb-8">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2 tracking-tight">
+                Give your wallet a name
+            </h2>
+            <p class="text-sm sm:text-base text-slate-500">
+                This helps you identify your wallet. It's only stored locally on your device.
+            </p>
+        </div>
+
+        <div class="space-y-6">
+            <div>
+                <label class="block text-sm font-semibold">Username</label>
+                <input id="username" class="w-full p-4 border rounded-xl" placeholder="e.g. niranjan123">
+            </div>
+
+            <div>
+                <label for="wallet-name-input" class="block text-sm font-semibold text-slate-700 mb-2 ml-1">
+                    Wallet Name
+                </label>
+                <input 
+                    type="text" 
+                    id="wallet-name-input" 
+                    class="w-full p-4 sm:p-5 border border-slate-200 rounded-2xl outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all text-lg" 
+                    placeholder="e.g. My Savings Wallet"
+                    autocomplete="off"
+                >
+            </div>
+
+            <button 
+                onclick="saveAndProceed()" 
+                class="w-full bg-blue-600 text-white py-4 sm:py-5 rounded-2xl font-bold text-lg shadow-lg shadow-blue-100 hover:bg-blue-700 active:scale-[0.98] transition-all"
+            >
+                Continue to Backup
+            </button>
+            
+            <a href="onboarding.html" class="block text-center text-sm font-bold text-slate-400 hover:text-slate-600 transition-colors">
+                Go Back
+            </a>
+        </div>
+    </div>
+
+    <script>
+async function saveAndProceed() {
+  const username = document.getElementById("username").value.trim();
+  const walletName = document.getElementById("wallet-name-input").value.trim();
+
+  if (!username || !walletName) {
+    alert("All fields are required");
+    return;
+  }
+
+  const res = await fetch("http://localhost:5000/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, walletName })
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    alert(data.message);
+    return;
+  }
+
+  // ✅ THIS WAS MISSING
+  localStorage.setItem("userId", data.userId);
+
+  // move forward in flow
+  window.location.href = "security-setup.html";
+}
+</script>
+
+</body>
+</html>

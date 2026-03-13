@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryplet - Help & Support</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    </style>
+</head>
+<body class="p-4 sm:p-8 flex justify-center pb-20">
+
+    <div class="w-full max-w-2xl space-y-6">
+        <div class="flex items-center gap-4 mb-2">
+            <a href="settings.html" class="p-2 hover:bg-white rounded-full transition-colors border border-transparent hover:border-slate-200">
+                <i data-lucide="arrow-left" class="w-6 h-6 text-slate-600"></i>
+            </a>
+            <h1 class="text-2xl font-bold text-slate-900">Help & Support</h1>
+        </div>
+
+        <div class="bg-white rounded-[2rem] p-6 sm:p-10 shadow-xl shadow-slate-200/50 border border-slate-100 space-y-8">
+            
+            <section>
+                <div class="flex items-center gap-3 mb-4 text-blue-600">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                    <h2 class="font-bold text-lg">Safety Guidelines</h2>
+                </div>
+                <ul class="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                    <li class="flex gap-3">
+                        <div class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 shrink-0"></div>
+                        <span><strong>Never share your Recovery Phrase:</strong> Cryplet staff will never ask for your 12 words. Anyone who has them owns your money.</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <div class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 shrink-0"></div>
+                        <span><strong>Non-Custodial:</strong> You are the only one in control. If you lose your phone and your phrase, Cryplet cannot recover your funds.</span>
+                    </li>
+                </ul>
+            </section>
+
+            <hr class="border-slate-50">
+
+            <section>
+                <div class="flex items-center gap-3 mb-4 text-indigo-600">
+                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                    <h2 class="font-bold text-lg">License & Terms</h2>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl text-xs text-slate-500 font-mono leading-loose">
+                    Cryplet is provided "as is", without warranty of any kind. 
+                    MIT License © 2026 Cryplet Security Inc. 
+                    The software is open-source and intended for personal digital asset management.
+                </div>
+            </section>
+
+            <hr class="border-slate-50">
+
+            <section>
+                <div class="flex items-center gap-3 mb-4 text-emerald-600">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                    <h2 class="font-bold text-lg">Contact Support</h2>
+                </div>
+                <p class="text-slate-600 text-sm mb-4">Need technical assistance with a transaction?</p>
+                <a href="mailto:support@cryplet.io" class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 px-4 py-2 rounded-lg font-bold text-sm hover:bg-emerald-100 transition-colors">
+                    support@cryplet.io
+                </a>
+            </section>
+        </div>
+
+        <p class="text-center text-[11px] text-slate-400 font-medium">Document Version 2026.1.1</p>
+    </div>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

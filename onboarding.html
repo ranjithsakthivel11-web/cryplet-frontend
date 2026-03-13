@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryplet - Education</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            /* Using dynamic viewport height for better mobile display */
+            min-height: 100dvh; 
+        }
+    </style>
+</head>
+<body class="bg-slate-50 flex items-center justify-center p-4 sm:p-8">
+
+    <section class="w-full max-w-xl bg-white rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 border border-slate-100 shadow-xl shadow-slate-200/50">
+        
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6 sm:mb-8 tracking-tight">
+            What is a Crypto Wallet?
+        </h2>
+
+        <div class="space-y-6 sm:space-y-8 text-slate-600 mb-8 sm:mb-10">
+            
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-5">
+                <div class="bg-blue-50 p-3 sm:p-4 rounded-2xl w-fit h-fit shadow-sm shadow-blue-100">
+                    <i data-lucide="shield-check" class="text-blue-600 w-6 h-6"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-bold text-slate-900 text-lg">It's a digital key</h3>
+                    <p class="text-sm sm:text-base leading-relaxed">
+                        Cryplet doesn't store your money. It stores the <span class="text-blue-600 font-semibold">"keys"</span> that let you move assets on the blockchain.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-5">
+                <div class="bg-green-50 p-3 sm:p-4 rounded-2xl w-fit h-fit shadow-sm shadow-green-100">
+                    <i data-lucide="lock" class="text-green-600 w-6 h-6"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-bold text-slate-900 text-lg">You are in control</h3>
+                    <p class="text-sm sm:text-base leading-relaxed">
+                        There is no "Forgot Password" button here. You must protect your <span class="text-green-600 font-semibold">secret recovery phrase</span>.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <a href="create-wallet.html" class="block w-full text-center bg-blue-600 text-white py-4 sm:py-5 rounded-2xl font-bold text-base sm:text-lg shadow-lg shadow-blue-100 hover:bg-blue-700 active:scale-[0.98] transition-all">
+            Got it, let's continue
+        </a>
+
+    </section>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
